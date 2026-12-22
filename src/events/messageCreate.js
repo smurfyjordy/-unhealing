@@ -12,6 +12,7 @@ import { getCommandPrefix, getBotMessage, isBotOwner, isCommandCategoryEnabled, 
 import { enforceAbuseProtection, formatCooldownDuration } from '../utils/abuseProtection.js';
 import { createEmbed } from '../utils/embeds.js';
 import { isCommandEnabled } from '../services/commandAccessService.js';
+import { monitorMessage } from '../services/unhealingSecurity.js';
 import {
   getCountingGameConfig,
   saveCountingGameConfig,
@@ -27,6 +28,7 @@ export default {
   async execute(message, client) {
     try {
       if (message.author.bot || !message.guild) return;
+      if (await monitorMessage(message)) return;
 
       logger.debug(`Message received from ${message.author.tag}: ${message.content}`);
 
